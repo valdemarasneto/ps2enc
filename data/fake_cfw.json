@@ -1,0 +1,8 @@
+{
+  "mode": "fake-cfw",
+  "content_id": "2P0001-PS2U10000_00-0000111122223333",
+  "klic_file": "keys/standard.klic",
+  "klic_hex": "E4E54FD67C16C316F47829A30484D843",
+  "rap_name": "2P0001-PS2U10000_00-0000111122223333.rap",
+  "note": "Trio PADRAO documentado do PS2 Classics (content id + klic + rap). Um unico RAP (rap_name) instalado no PS3 cobre TODOS os jogos gerados assim. keys/standard.klic = klic_hex em bytes. O RAP pode ser gerado do mesmo klic (garante match) ou baixado de um pack de PS2 Classics. No PS3HEN o rap vai em usb000/exdata/ e o console precisa estar ATIVADO (act.dat)."
+}

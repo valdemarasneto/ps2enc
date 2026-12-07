@@ -1,0 +1,20 @@
+# Saída gerada (ISO.BIN.ENC = conteúdo de jogo com copyright — NÃO versionar)
+out/
+
+# Binário compilado (gere com: bash vendor/ps2classic/build.sh)
+bin/
+
+# ISOs e material de jogo
+*.iso
+*.ISO
+*.bin
+*.BIN
+*.ENC
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
