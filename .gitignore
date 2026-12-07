@@ -1,8 +1,10 @@
 # Saída gerada (ISO.BIN.ENC = conteúdo de jogo com copyright — NÃO versionar)
 out/
 
-# Binário compilado (gere com: bash vendor/ps2classic/build.sh)
-bin/
+# Binários compilados localmente (gere com build.sh/build.bat).
+# O .exe pré-compilado pro Windows é versionado (exceção abaixo).
+bin/*
+!bin/ps2classic.exe
 
 # ISOs e material de jogo
 *.iso

@@ -1,6 +1,6 @@
 # ps2enc
 
-Ferramenta em Python (macOS/Linux) para encriptar **ISOs de PS2** no formato
+Ferramenta em Python (macOS, Linux e Windows) para encriptar **ISOs de PS2** no formato
 **PS2 Classics** do **PlayStation 3** (`ISO.BIN.ENC`), em lote, apontando apenas
 uma pasta de ISOs.
 
@@ -14,7 +14,8 @@ para ir ao `/dev_hdd0/PS2ISO/` do PS3.
 ## Requisitos
 
 - Python 3.10+
-- Um compilador C (clang/gcc) para gerar a engine na primeira vez
+- Um compilador C (clang/gcc) para gerar a engine na primeira vez — **no Windows
+  não precisa**: o `ps2classic.exe` já vem pré-compilado no repositório (`bin/`)
 - Um PS3 com CFW ou HEN (2.0.2+), console **ativado** (`act.dat`) e o
   **PS2 Classics Launcher** instalado
 
@@ -27,6 +28,9 @@ para ir ao `/dev_hdd0/PS2ISO/` do PS3.
   - **macOS:** `xcode-select --install` (instala o Command Line Tools, que traz o clang)
   - **Debian/Ubuntu:** `sudo apt install build-essential`
   - **Fedora:** `sudo dnf install clang` &nbsp;·&nbsp; **Arch:** `sudo pacman -S clang`
+  - **Windows 10/11:** **não precisa** — o `bin\ps2classic.exe` já vem pronto e
+    roda sem DLLs extras (usa a UCRT nativa do Windows). (Pra recompilar:
+    [MSYS2](https://www.msys2.org/) + `pacman -S mingw-w64-x86_64-gcc`.)
 
 ### 2. Clonar
 
@@ -43,6 +47,11 @@ bash vendor/ps2classic/build.sh
 
 Isso gera `bin/ps2classic` **nativo** da sua máquina (Apple Silicon `arm64`,
 Intel `x86_64` ou Linux `x86_64`, conforme o caso).
+
+> **Windows:** pule este passo — o `bin\ps2classic.exe` já vem no repositório.
+> Só instale o Python e vá direto pro uso. Pra recompilar o `.exe` (opcional):
+> instale o [MSYS2](https://www.msys2.org/), rode `pacman -S mingw-w64-x86_64-gcc`
+> e execute `vendor\ps2classic\build.bat` num terminal **MSYS2 MinGW64**.
 
 <details>
 <summary>Build manual (equivalente, se preferir não usar o script)</summary>
@@ -76,6 +85,8 @@ python3 ps2enc.py --dry-run "/caminho/Jogo.iso"   # lê o serial, sem encriptar
   `xattr -d com.apple.quarantine bin/ps2classic`
 - **ISO não reconhecida / serial vazio** → confirme que é uma ISO de PS2 válida
   (a ferramenta lê `SYSTEM.CNF` → `BOOT2` dentro da ISO)
+- **Windows: SmartScreen/antivírus barra o `ps2classic.exe`** → é binário
+  open-source sem assinatura; libere manualmente ou recompile com o `build.bat`
 </details>
 
 ## Uso
@@ -92,6 +103,12 @@ python3 ps2enc.py /caminho/da/pasta
 ```
 
 A saída vai para `out/PS2ISO/<JOGO>/ISO.BIN.ENC`.
+
+No **Windows** use `python` no lugar de `python3` (e caminhos com `\`):
+
+```bat
+python ps2enc.py "C:\Users\voce\Downloads\Jogo (USA).iso"
+```
 
 ### No PS3
 

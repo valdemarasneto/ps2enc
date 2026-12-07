@@ -25,7 +25,11 @@ from iso_reader import read_iso_info, IsoError
 from license import resolve_license, LicenseError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PS2CLASSIC = os.path.join(HERE, "bin", "ps2classic")
+# No Windows a engine é ps2classic.exe; no Mac/Linux é ps2classic
+_ENGINE_NAME = "ps2classic.exe" if os.name == "nt" else "ps2classic"
+PS2CLASSIC = os.path.join(HERE, "bin", _ENGINE_NAME)
+_BUILD_HINT = ("build.bat" if os.name == "nt"
+               else "bash vendor/ps2classic/build.sh")
 OUT_DIR = os.path.join(HERE, "out", "PS2ISO")   # espelha /dev_hdd0/PS2ISO do PS3
 
 
@@ -47,7 +51,7 @@ def encrypt_iso(iso_path: str, mode: str = "cex", unique_cid: bool = False,
     if not os.path.isfile(PS2CLASSIC):
         raise EncryptError(
             f"engine não encontrado em {PS2CLASSIC}.\n"
-            "Compile com: bash vendor/ps2classic/build.sh"
+            f"Compile com: {_BUILD_HINT}"
         )
     if not os.access(PS2CLASSIC, os.X_OK):
         raise EncryptError(f"engine sem permissão de execução — rode: chmod +x {PS2CLASSIC}")
