@@ -20,11 +20,63 @@ para ir ao `/dev_hdd0/PS2ISO/` do PS3.
 
 ## Instalação
 
+### 1. Pré-requisitos
+
+- **Python 3.10+** — usa só a biblioteca padrão, **não precisa de `pip install`**.
+- **Compilador C** (clang ou gcc), só pra gerar a engine na primeira vez:
+  - **macOS:** `xcode-select --install` (instala o Command Line Tools, que traz o clang)
+  - **Debian/Ubuntu:** `sudo apt install build-essential`
+  - **Fedora:** `sudo dnf install clang` &nbsp;·&nbsp; **Arch:** `sudo pacman -S clang`
+
+### 2. Clonar
+
 ```bash
-git clone <este-repo>
+git clone https://github.com/valdemarasneto/ps2enc.git
 cd ps2enc
-bash vendor/ps2classic/build.sh   # compila bin/ps2classic nativo
 ```
+
+### 3. Compilar a engine
+
+```bash
+bash vendor/ps2classic/build.sh
+```
+
+Isso gera `bin/ps2classic` **nativo** da sua máquina (Apple Silicon `arm64`,
+Intel `x86_64` ou Linux `x86_64`, conforme o caso).
+
+<details>
+<summary>Build manual (equivalente, se preferir não usar o script)</summary>
+
+```bash
+cd vendor/ps2classic
+clang -O2 -w -D_FILE_OFFSET_BITS=64 \
+  aes.c sha1.c tools.c iso.c ps2classic.c \
+  -o ../../bin/ps2classic
+```
+
+- Com **gcc**: troque `clang` por `gcc` (as flags são iguais).
+- Em sistema **32-bit**: adicione `-D_LARGEFILE64_SOURCE` (necessário pra ISOs > 2 GB).
+- `mingw_mmap.c` **só** entra em builds Windows/MinGW — no macOS/Linux é ignorado.
+</details>
+
+### 4. Verificar
+
+```bash
+file bin/ps2classic                         # deve mostrar um executável nativo
+python3 ps2enc.py --dry-run "/caminho/Jogo.iso"   # lê o serial, sem encriptar
+```
+
+<details>
+<summary>Problemas comuns</summary>
+
+- **`permission denied`** ao rodar a engine → `chmod +x bin/ps2classic`
+- **`command not found: clang`** → instale o compilador (passo 1)
+- **macOS: "cannot be opened because the developer cannot be verified"** (se usou um
+  binário pronto em vez de compilar) → compile localmente, ou libere com
+  `xattr -d com.apple.quarantine bin/ps2classic`
+- **ISO não reconhecida / serial vazio** → confirme que é uma ISO de PS2 válida
+  (a ferramenta lê `SYSTEM.CNF` → `BOOT2` dentro da ISO)
+</details>
 
 ## Uso
 
